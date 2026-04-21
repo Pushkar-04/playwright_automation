@@ -12,7 +12,7 @@ test.describe('Validate All home page navigation by quick links', ()=>{
         await homePage.verifyTextContain(homePage.header,"Recruitment");
     })
 
-    test('Add & verify Vacancies', async({recruitementPage})=>{
+    test('@smoke Add & verify Vacancies', async({recruitementPage})=>{
         await recruitementPage.click(recruitementPage.linkVacancies);
         await recruitementPage.click(recruitementPage.buttonAdd);
         const vacancyName = "pushkar"+randomInt(1000);
@@ -20,17 +20,17 @@ test.describe('Validate All home page navigation by quick links', ()=>{
         await recruitementPage.verifyRecruitmentDetails(vacancyName,"QA Lead",true);
     });
 
-    test('Add & verify Candidate',async({recruitementPage})=>{
+    test('@smoke Add & verify Candidate',async({recruitementPage})=>{
         await recruitementPage.click(recruitementPage.linkCandidates);
         await recruitementPage.click(recruitementPage.buttonAdd);
         await recruitementPage.addCandidate("yza","x","Senior QA Lead","2025-09-07");
         await recruitementPage.verifyCandidateDetails("yza","x","Senior QA Lead","2025-07-09");
     })
-    test('Verify  Filter Candidate  by status', async({recruitementPage})=>{
+    test('@smoke Verify  Filter Candidate  by status', async({recruitementPage})=>{
         await recruitementPage.click(recruitementPage.linkCandidates);
         await recruitementPage.verifyStatusFilter("Application Initiated");
     })
-        test('Verify  Filter Candidate  by Vacancy', async({recruitementPage})=>{
+        test('@smoke Verify  Filter Candidate  by Vacancy', async({recruitementPage})=>{
         await recruitementPage.click(recruitementPage.linkCandidates);
         await recruitementPage.verifyVacancyFilter("Senior QA Lead");
     })
