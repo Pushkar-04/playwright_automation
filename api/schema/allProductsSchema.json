@@ -1,0 +1,40 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Fixed Product Schema",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "id": { "type": "string" },
+      "name": { "type": "string" },
+      "data": {
+        "oneOf": [
+          { "type": "null" },
+          {
+            "type": "object",
+            "properties": {
+              "Generation": { "type": "string" },
+              "Price": { "type": ["string", "number"] },
+              "Capacity": { "type": "string" },
+              "Screen size": { "type": "number" },
+              "Color": { "type": "string" },
+              "Description": { "type": "string" },
+              "Strap Colour": { "type": "string" },
+              "Case Size": { "type": "string" },
+              "year": { "type": "number" },
+              "price": { "type": "number" },
+              "CPU model": { "type": "string" },
+              "Hard disk size": { "type": "string" },
+              "generation": { "type": "string" },
+              "color": { "type": "string" },
+              "capacity GB": { "type": "number" },
+              "capacity": { "type": "string" }
+            },
+            "additionalProperties": true
+          }
+        ]
+      }
+    },
+    "required": ["id", "name"]
+  }
+}
