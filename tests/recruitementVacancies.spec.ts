@@ -1,12 +1,10 @@
 import { randomInt } from 'crypto';
 import  {expect, test} from '../fixtures/uiFixture.js'
 import { hrmBaseUrl, hrmPasswordEncrypted, hrmUsername } from '../constants/constant.js';
-import { decrypt } from '../utils/cryptoUtils.js';
 test.describe('Validate All home page navigation by quick links', ()=>{
     test.beforeEach('test setup done',async({loginPage,homePage})=>{
-        const decryptedPassword = decrypt(hrmPasswordEncrypted);
         await loginPage.navigate(hrmBaseUrl);
-        await loginPage.loginWithCredential(hrmUsername, decryptedPassword);
+        await loginPage.loginWithCredential(hrmUsername, hrmPasswordEncrypted);
         await homePage.click(homePage.linkRecruitement);
         await homePage.verifyUrl("recruitment");
         await homePage.verifyTextContain(homePage.header,"Recruitment");
