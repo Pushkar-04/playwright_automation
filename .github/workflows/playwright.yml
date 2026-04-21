@@ -152,7 +152,7 @@ jobs:
       # 8. Upload HTML Report
       - name: Upload Playwright Report
         if: always()
-        uses: actions/upload-artifact@v3
+        uses: actions/upload-artifact@v4
         with:
           name: playwright-report-${{ matrix.browser }}
           path: playwright-report/
@@ -160,7 +160,7 @@ jobs:
       # 9. Upload Videos/Screenshots on failure
       - name: Upload Test Artifacts
         if: failure()
-        uses: actions/upload-artifact@v3
+        uses: actions/upload-artifact@v4
         with:
           name: test-artifacts-${{ matrix.browser }}
           path: |
