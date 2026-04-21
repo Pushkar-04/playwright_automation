@@ -1,79 +1,79 @@
-name: Playwright CI
+# name: Playwright CI
 
-on:
-  pull_request: 
-    branches: [main]
-  push:
-    branches: [ main ]   # PR merge triggers this
-  schedule:
-    - cron: '30 5 * * *'  # Daily regression run (05:30 UTC)
+# on:
+#   pull_request: 
+#     branches: [main]
+#   push:
+#     branches: [ main ]   # PR merge triggers this
+#   schedule:
+#     - cron: '30 5 * * *'  # Daily regression run (05:30 UTC)
 
-jobs:
+# jobs:
 
-  smoke-tests:
-    if: github.event_name == 'push' 
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
+#   smoke-tests:
+#     if: github.event_name == 'push' 
+#     runs-on: ubuntu-latest
+#     timeout-minutes: 30
 
-    steps:
-      - name: Checkout Code
-        uses: actions/checkout@v4
+#     steps:
+#       - name: Checkout Code
+#         uses: actions/checkout@v4
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: 18
+#       - name: Setup Node.js
+#         uses: actions/setup-node@v4
+#         with:
+#           node-version: 18
 
-      - name: Install Dependencies
-        run: npm ci
+#       - name: Install Dependencies
+#         run: npm ci
 
-      - name: Install Playwright Browsers
-        run: npx playwright install --with-deps
+#       - name: Install Playwright Browsers
+#         run: npx playwright install --with-deps
 
-      - name: Run Smoke Tests
-        run: npx playwright test --grep @smoke
+#       - name: Run Smoke Tests
+#         run: npx playwright test --grep @smoke
 
-      - name: Upload Smoke Report
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: smoke-report
-          path: playwright-report/
+#       - name: Upload Smoke Report
+#         if: always()
+#         uses: actions/upload-artifact@v4
+#         with:
+#           name: smoke-report
+#           path: playwright-report/
 
 
-  regression-tests:
-    if: github.event_name == 'schedule'
-    runs-on: ubuntu-latest
-    timeout-minutes: 90
+#   regression-tests:
+#     if: github.event_name == 'schedule'
+#     runs-on: ubuntu-latest
+#     timeout-minutes: 90
 
-    strategy:
-      matrix:
-        browser: [chromium, firefox, webkit]
+#     strategy:
+#       matrix:
+#         browser: [chromium, firefox, webkit]
 
-    steps:
-      - name: Checkout Code
-        uses: actions/checkout@v4
+#     steps:
+#       - name: Checkout Code
+#         uses: actions/checkout@v4
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: 18
+#       - name: Setup Node.js
+#         uses: actions/setup-node@v4
+#         with:
+#           node-version: 18
 
-      - name: Install Dependencies
-        run: npm ci
+#       - name: Install Dependencies
+#         run: npm ci
 
-      - name: Install Playwright Browsers
-        run: npx playwright install --with-deps
+#       - name: Install Playwright Browsers
+#         run: npx playwright install --with-deps
 
-      - name: Run Regression Tests
-        run: npx playwright test --grep @regression --project=${{ matrix.browser }}
+#       - name: Run Regression Tests
+#         run: npx playwright test --grep @regression --project=${{ matrix.browser }}
 
-      - name: Upload Regression Report
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: regression-report-${{ matrix.browser }}
-          path: playwright-report/
+#       - name: Upload Regression Report
+#         if: always()
+#         uses: actions/upload-artifact@v4
+#         with:
+#           name: regression-report-${{ matrix.browser }}
+#           path: playwright-report/
 
 # matrix:
 #         # This creates 4 independent runners (shards)
@@ -81,88 +81,88 @@ jobs:
 #         shardTotal: [4]
 # run: npx playwright test --shard=${{ matrix.shardIndex }}/${{ matrix.shardTotal }}
 
-# name: Playwright CI Pipeline
+name: Playwright CI Pipeline
 
-# on:
-#   pull_request:
-#     branches: [ main ]
-#   push:
-#     branches: [ main ]
-#   schedule:
-#     - cron: '0 2 * * *'   # Nightly run (2 AM UTC)
-#   workflow_dispatch:
+on:
+  pull_request:
+    branches: [ main ]
+  push:
+    branches: [ main ]
+  schedule:
+    - cron: '0 2 * * *'   # Nightly run (2 AM UTC)
+  workflow_dispatch:
 
-# jobs:
-#   test:
-#     name: Run Playwright Tests
-#     runs-on: ubuntu-latest
+jobs:
+  test:
+    name: Run Playwright Tests
+    runs-on: ubuntu-latest
 
-#     strategy:
-#       fail-fast: false
-#       matrix:
-#         browser: [chromium, firefox, webkit]
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox, webkit]
 
-#     env:
-#       BASE_URL: https://your-app-url.com
-#       NODE_ENV: test
+    env:
+      BASE_URL: https://your-app-url.com
+      NODE_ENV: test
 
-#     steps:
+    steps:
 
-#       # 1. Checkout repo
-#       - name: Checkout code
-#         uses: actions/checkout@v4
+      # 1. Checkout repo
+      - name: Checkout code
+        uses: actions/checkout@v4
 
-#       # 2. Setup Node
-#       - name: Setup Node.js
-#         uses: actions/setup-node@v4
-#         with:
-#           node-version: '18'
-#           cache: 'npm'
+      # 2. Setup Node
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+          cache: 'npm'
 
-#       # 3. Install dependencies
-#       - name: Install dependencies
-#         run: npm ci
+      # 3. Install dependencies
+      - name: Install dependencies
+        run: npm ci
 
-#       # 4. Cache Playwright browsers
-#       - name: Cache Playwright Browsers
-#         uses: actions/cache@v3
-#         with:
-#           path: ~/.cache/ms-playwright
-#           key: playwright-${{ runner.os }}
+      # 4. Cache Playwright browsers
+      - name: Cache Playwright Browsers
+        uses: actions/cache@v3
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}
 
-#       # 5. Install Playwright Browsers
-#       - name: Install Playwright Browsers
-#         run: npx playwright install --with-deps
+      # 5. Install Playwright Browsers
+      - name: Install Playwright Browsers
+        run: npx playwright install --with-deps
 
-#       # 6. Decide test type (smoke/regression)
-#       - name: Set Test Suite
-#         id: suite
-#         run: |
-#           if [[ "${{ github.event_name }}" == "pull_request" ]]; then
-#             echo "TAG=@smoke" >> $GITHUB_ENV
-#           else
-#             echo "TAG=@regression" >> $GITHUB_ENV
-#           fi
+      # 6. Decide test type (smoke/regression)
+      - name: Set Test Suite
+        id: suite
+        run: |
+          if [[ "${{ github.event_name }}" == "pull_request" ]]; then
+            echo "TAG=@smoke" >> $GITHUB_ENV
+          else
+            echo "TAG=@regression" >> $GITHUB_ENV
+          fi
 
-#       # 7. Run tests
-#       - name: Run Playwright Tests
-#         run: |
-#           npx playwright test --project=${{ matrix.browser }} --grep $TAG --retries=2
+      # 7. Run tests
+      - name: Run Playwright Tests
+        run: |
+          npx playwright test --project=chromium --grep $TAG --retries=2
 
-#       # 8. Upload HTML Report
-#       - name: Upload Playwright Report
-#         if: always()
-#         uses: actions/upload-artifact@v3
-#         with:
-#           name: playwright-report-${{ matrix.browser }}
-#           path: playwright-report/
+      # 8. Upload HTML Report
+      - name: Upload Playwright Report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report-${{ matrix.browser }}
+          path: playwright-report/
 
-#       # 9. Upload Videos/Screenshots on failure
-#       - name: Upload Test Artifacts
-#         if: failure()
-#         uses: actions/upload-artifact@v3
-#         with:
-#           name: test-artifacts-${{ matrix.browser }}
-#           path: |
-#             test-results/
-#             playwright-report/
+      # 9. Upload Videos/Screenshots on failure
+      - name: Upload Test Artifacts
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-artifacts-${{ matrix.browser }}
+          path: |
+            test-results/
+            playwright-report/

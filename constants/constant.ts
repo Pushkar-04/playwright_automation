@@ -15,4 +15,4 @@ export const getBrowserStackCaps = () => ({
 export const hrmBaseUrl = 'https://opensource-demo.orangehrmlive.com/web/index.php/auth/login';
 export const hrmUsername = 'Admin';
 // Encrypted password generated using aes-256-cbc with key and IV (see cryptoUtils.ts)
-export const hrmPasswordEncrypted = '1QwQnQn1QwQnQn1QwQnQnA=='; // Replace with your actual encrypted string
+export const hrmPasswordEncrypted = 'admin123'; // Replace with your actual encrypted string
